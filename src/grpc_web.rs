@@ -165,11 +165,11 @@ fn update_status_from_trailer_line(line: &str, parsed: &mut ParsedFrames) {
 }
 
 fn ensure_grpc_success(status: Option<i32>, message: Option<String>) -> Result<()> {
-    if let Some(code) = status {
-        if code != 0 {
-            let error_message = message.unwrap_or_else(|| format!("gRPC error {}", code));
-            anyhow::bail!("{}", error_message);
-        }
+    if let Some(code) = status
+        && code != 0
+    {
+        let error_message = message.unwrap_or_else(|| format!("gRPC error {code}"));
+        anyhow::bail!("{error_message}");
     }
     Ok(())
 }
